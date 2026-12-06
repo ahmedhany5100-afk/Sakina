@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سكينة | Sakina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f5ee; /* عاجي دافئ */
+            --text-color: #1a1a1a;
+            --primary: #1e3a5f; /* كحلي غامق */
+            --accent: #c49a45; /* ذهبي هادي */
+            --card-bg: #ffffff;
+            --nav-bg: #ffffff;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0f141e; /* كحلي ملكي غامق */
+                --text-color: #f0e6d2;
+                --primary: #c49a45;
+                --accent: #c49a45;
+                --card-bg: #1a2233;
+                --nav-bg: #141a26;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: background 0.3s, color 0.3s; padding-bottom: 70px; }
+        
+        /* Header */
+        header { text-align: center; padding: 20px 10px; background: var(--card-bg); box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 15px; }
+        header h1 { font-family: 'Amiri', serif; font-size: 2rem; color: var(--primary); margin-bottom: 5px; }
+        header p { font-size: 0.9rem; color: var(--text-color); opacity: 0.7; }
+
+        /* Content */
+        .container { padding: 0 15px; max-width: 600px; margin: auto; }
+        .tab-content { display: none; animation: fadeIn 0.3s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Azkar Cards */
+        .zekr-card { background: var(--card-bg); border-radius: 15px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-right: 4px solid var(--accent); }
+        .zekr-text { font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 1.8; margin-bottom: 15px; }
+        .zekr-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; opacity: 0.8; }
+        .btn-count { background: var(--primary); color: #fff; border: none; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+        .btn-count:active { transform: scale(0.95); }
+
+        /* Tasbeeh */
+        .tasbeeh-container { text-align: center; margin-top: 30px; }
+        .tasbeeh-circle { width: 200px; height: 200px; border-radius: 50%; background: var(--card-bg); border: 5px solid var(--accent); margin: 0 auto 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 10px 30px rgba(196, 154, 69, 0.2); cursor: pointer; user-select: none; transition: 0.1s; }
+        .tasbeeh-circle:active { transform: scale(0.95); background: var(--primary); color: #fff; }
+        .tasbeeh-count { font-size: 3rem; font-weight: bold; color: var(--accent); }
+        .tasbeeh-label { font-size: 1.2rem; margin-top: 10px; }
+        .btn-reset { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 8px 20px; border-radius: 20px; cursor: pointer; font-family: 'Cairo'; margin-top: 10px; }
+
+        /* Bottom Nav */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg); display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 15px rgba(0,0,0,0.1); border-top: 1px solid rgba(196, 154, 69, 0.2); z-index: 100; }
+        .nav-item { background: none; border: none; font-family: 'Cairo'; font-size: 0.9rem; color: var(--text-color); opacity: 0.6; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: 0.2s; }
+        .nav-item.active { opacity: 1; color: var(--accent); font-weight: bold; }
+        .nav-item i { font-size: 1.2rem; }
+
+        /* Footer */
+        .footer { text-align: center; margin-top: 40px; padding: 20px; font-size: 0.8rem; opacity: 0.6; border-top: 1px solid rgba(196, 154, 69, 0.2); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>سكينة</h1>
+        <p>رفيقك اليومي للطمأنينة</p>
+    </header>
+
+    <div class="container">
+        <!-- شاشة الأذكار -->
+        <div id="azkar-tab" class="tab-content active">
+            <h2 style="margin-bottom: 15px; color: var(--primary);">أذكار الصباح</h2>
+            
+            <div class="zekr-card">
+                <div class="zekr-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.</div>
+                <div class="zekr-footer">
+                    <span>مرة واحدة</span>
+                    <button class="btn-count" onclick="haptic()">تم</button>
+                </div>
+            </div>
+
+            <div class="zekr-card">
+                <div class="zekr-text">اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.</div>
+                <div class="zekr-footer">
+                    <span>مرة واحدة</span>
+                    <button class="btn-count" onclick="haptic()">تم</button>
+                </div>
+            </div>
+
+            <div class="zekr-card">
+                <div class="zekr-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.</div>
+                <div class="zekr-footer">
+                    <span>100 مرة</span>
+                    <button class="btn-count" onclick="haptic()">تم</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة المسبحة -->
+        <div id="tasbeeh-tab" class="tab-content">
+            <div class="tasbeeh-container">
+                <div class="tasbeeh-circle" onclick="incrementTasbeeh()">
+                    <span class="tasbeeh-count" id="tasbeeh-count">0</span>
+                    <span class="tasbeeh-label">سبحان الله</span>
+                </div>
+                <button class="btn-reset" onclick="resetTasbeeh()">تصفير العداد</button>
+            </div>
+        </div>
+
+        <!-- شاشة عن التطبيق -->
+        <div id="about-tab" class="tab-content">
+            <div class="zekr-card" style="text-align: center; border-right: none; border-top: 4px solid var(--accent);">
+                <h2 style="color: var(--accent); margin-bottom: 15px;">عن التطبيق</h2>
+                <p style="line-height: 1.8; font-size: 1.1rem;">تطبيق "سكينة" هو رفيقك اليومي للأذكار والمصحف، مصمم ليمنحك لحظات من الهدوء والطمأنينة في يومك المزدحم.</p>
+                <br>
+                <p style="font-weight: bold; color: var(--primary);">Designed & Developed by Ahmed Abohany</p>
+                <p style="font-size: 0.9rem; margin-top: 5px;">App Design & Development</p>
+                <p style="font-size: 0.9rem; direction: ltr;">📞 +20 101 719 7034</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('azkar-tab', this)">
+            <span>📿</span>
+            <span>الأذكار</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('tasbeeh-tab', this)">
+            <span>📱</span>
+            <span>المسبحة</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('about-tab', this)">
+            <span>ℹ️</span>
+            <span>عن التطبيق</span>
+        </button>
+    </nav>
+
+    <div class="footer">
+        صُنع بحب لخدمة كتاب الله | &copy; 2024 سكينة
+    </div>
+
+    <script>
+        // دالة التنقل بين الشاشات
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+            haptic(); // اهتزاز خفيف عند التنقل
+        }
+
+        // دالة الاهتزاز (Haptic Feedback)
+        function haptic() {
+            if (navigator.vibrate) {
+                navigator.vibrate(30); // اهتزاز لمدة 30 مللي ثانية
+            }
+        }
+
+        // عداد المسبحة
+        let tasbeehCount = parseInt(localStorage.getItem('tasbeehCount')) || 0;
+        document.getElementById('tasbeeh-count').innerText = tasbeehCount;
+
+        function incrementTasbeeh() {
+            tasbeehCount++;
+            document.getElementById('tasbeeh-count').innerText = tasbeehCount;
+            localStorage.setItem('tasbeehCount', tasbeehCount);
+            haptic(); // اهتزاز عند التسبيح
+        }
+
+        function resetTasbeeh() {
+            if(confirm('هل أنت متأكد من تصفير العداد؟')) {
+                tasbeehCount = 0;
+                document.getElementById('tasbeeh-count').innerText = tasbeehCount;
+                localStorage.setItem('tasbeehCount', tasbeehCount);
+                haptic();
+            }
+        }
+    </script>
+</body>
+</html>
