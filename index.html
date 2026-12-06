@@ -3,228 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>سكينة | Sakina</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <title>المصحف الشريف | سكينة</title>
+    <!-- خط Amiri Quran المخصوص للمصحف -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-color: #f8f5ee;
-            --text-color: #2c3e50;
-            --primary: #1e3a5f;
-            --accent: #c49a45;
-            --card-bg: #ffffff;
-            --nav-bg: #ffffff;
-        }
+        :root { --bg-color: #f8f5ee; --text-color: #2c3e50; --primary: #1e3a5f; --accent: #c49a45; --card-bg: #ffffff; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 70px; }
-        
-        header { text-align: center; padding: 20px 10px; background: var(--card-bg); box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 15px; }
-        header h1 { font-family: 'Amiri', serif; font-size: 2rem; color: var(--primary); margin-bottom: 5px; }
-        header p { font-size: 0.9rem; color: var(--text-color); opacity: 0.7; }
-
+        body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 80px; }
+        header { text-align: center; padding: 20px 10px; background: var(--card-bg); box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; padding: 15px; }
+        header h1 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--primary); }
+        .back-btn { text-decoration: none; background: var(--primary); color: #fff; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; }
         .container { padding: 0 15px; max-width: 600px; margin: auto; }
-        .tab-content { display: none; animation: fadeIn 0.3s; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .select-container { margin-bottom: 15px; text-align: center; }
-        select { width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--accent); background: var(--card-bg); color: var(--text-color); font-family: 'Cairo'; font-size: 1rem; font-weight: bold; outline: none; }
-
-        .zekr-card { background: var(--card-bg); border-radius: 15px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-right: 4px solid var(--accent); }
-        .zekr-text { font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 1.8; margin-bottom: 15px; }
-        .zekr-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
-        .btn-count { background: var(--primary); color: #fff; border: none; padding: 8px 25px; border-radius: 20px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        .btn-count:active { transform: scale(0.95); }
-        .btn-count.done { background: #28a745; }
-
-        .tasbeeh-container { text-align: center; margin-top: 20px; }
-        .tasbeeh-circle { width: 200px; height: 200px; border-radius: 50%; background: var(--card-bg); border: 5px solid var(--accent); margin: 0 auto 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 10px 30px rgba(196, 154, 69, 0.2); cursor: pointer; user-select: none; transition: 0.1s; }
-        .tasbeeh-circle:active { transform: scale(0.95); background: var(--primary); color: #fff; }
-        .tasbeeh-count { font-size: 3rem; font-weight: bold; color: var(--accent); }
-        .tasbeeh-label { font-size: 1.2rem; margin-top: 10px; font-weight: bold; }
-        .btn-reset { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 8px 20px; border-radius: 20px; cursor: pointer; font-family: 'Cairo'; margin-top: 10px; }
-
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg); display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 15px rgba(0,0,0,0.1); border-top: 1px solid rgba(196, 154, 69, 0.2); z-index: 100; }
-        .nav-item { background: none; border: none; font-family: 'Cairo'; font-size: 0.9rem; color: var(--text-color); opacity: 0.6; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: 0.2s; text-decoration: none; }
-        .nav-item.active { opacity: 1; color: var(--accent); font-weight: bold; }
-        .nav-item i { font-size: 1.2rem; }
-
-        .footer { text-align: center; margin-top: 40px; padding: 20px; font-size: 0.8rem; opacity: 0.6; border-top: 1px solid rgba(196, 154, 69, 0.2); }
+        select { width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--accent); background: var(--card-bg); color: var(--text-color); font-family: 'Cairo'; font-size: 1rem; font-weight: bold; outline: none; margin-bottom: 20px; }
+        .audio-player { background: var(--card-bg); padding: 15px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; text-align: center; border-top: 4px solid var(--accent); display: none; }
+        .audio-player h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.2rem; }
+        audio { width: 100%; outline: none; }
+        
+        /* الخط المتصل والواضح */
+        .quran-text { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.8rem; line-height: 2.8; text-align: justify; text-align-last: center; direction: rtl; padding: 10px 0; }
+        .loading { text-align: center; font-size: 1.2rem; color: var(--accent); margin-top: 20px; display: none; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>سكينة</h1>
-        <p>رفيقك اليومي للطمأنينة</p>
+        <a href="index.html" class="back-btn">⬅ رجوع</a>
+        <h1>المصحف الشريف</h1>
+        <div style="width: 60px;"></div>
     </header>
 
     <div class="container">
-        <!-- شاشة الأذكار -->
-        <div id="azkar-tab" class="tab-content active">
-            <div class="select-container">
-                <select id="azkar-select" onchange="changeAzkar()">
-                    <option value="morning">أذكار الصباح</option>
-                    <option value="evening">أذكار المساء</option>
-                    <option value="sleep">أذكار النوم</option>
-                </select>
-            </div>
+        <select id="surah-select" onchange="loadSurah()">
+            <option value="">جاري تحميل قائمة السور...</option>
+        </select>
 
-            <div id="azkar-morning" class="azkar-section">
-                <div class="zekr-card">
-                    <div class="zekr-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.</div>
-                    <div class="zekr-footer"><span>مرة واحدة</span><button class="btn-count" data-count="1" onclick="countZekr(this)">تم</button></div>
-                </div>
-                <div class="zekr-card">
-                    <div class="zekr-text">اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.</div>
-                    <div class="zekr-footer"><span>مرة واحدة</span><button class="btn-count" data-count="1" onclick="countZekr(this)">تم</button></div>
-                </div>
-                <div class="zekr-card">
-                    <div class="zekr-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.</div>
-                    <div class="zekr-footer"><span>100 مرة</span><button class="btn-count" data-count="100" onclick="countZekr(this)">تم</button></div>
-                </div>
-            </div>
-
-            <div id="azkar-evening" class="azkar-section" style="display: none;">
-                <div class="zekr-card">
-                    <div class="zekr-text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.</div>
-                    <div class="zekr-footer"><span>مرة واحدة</span><button class="btn-count" data-count="1" onclick="countZekr(this)">تم</button></div>
-                </div>
-            </div>
-
-            <div id="azkar-sleep" class="azkar-section" style="display: none;">
-                <div class="zekr-card">
-                    <div class="zekr-text">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.</div>
-                    <div class="zekr-footer"><span>مرة واحدة</span><button class="btn-count" data-count="1" onclick="countZekr(this)">تم</button></div>
-                </div>
-            </div>
+        <div class="audio-player" id="audio-container">
+            <h3 id="surah-title">اختر سورة للاستماع</h3>
+            <audio id="quran-audio" controls></audio>
         </div>
 
-        <!-- شاشة المسبحة -->
-        <div id="tasbeeh-tab" class="tab-content">
-            <div class="select-container" style="margin-top: 20px;">
-                <select id="tasbeeh-select" onchange="changeTasbeeh()">
-                    <option value="سبحان الله">سبحان الله</option>
-                    <option value="الحمد لله">الحمد لله</option>
-                    <option value="الله أكبر">الله أكبر</option>
-                    <option value="لا إله إلا الله">لا إله إلا الله</option>
-                    <option value="أستغفر الله">أستغفر الله</option>
-                </select>
-            </div>
-            <div class="tasbeeh-container">
-                <div class="tasbeeh-circle" onclick="incrementTasbeeh()">
-                    <span class="tasbeeh-count" id="tasbeeh-count">0</span>
-                    <span class="tasbeeh-label" id="tasbeeh-label">سبحان الله</span>
-                </div>
-                <button class="btn-reset" onclick="resetTasbeeh()">تصفير العداد</button>
-            </div>
-        </div>
-
-        <!-- شاشة عن التطبيق -->
-        <div id="about-tab" class="tab-content">
-            <div class="zekr-card" style="text-align: center; border-right: none; border-top: 4px solid var(--accent); margin-top: 20px;">
-                <h2 style="color: var(--accent); margin-bottom: 15px;">عن التطبيق</h2>
-                <p style="line-height: 1.8; font-size: 1.1rem;">تطبيق "سكينة" هو رفيقك اليومي للأذكار والمصحف، مصمم ليمنحك لحظات من الهدوء والطمأنينة في يومك المزدحم.</p>
-                <br>
-                <p style="font-weight: bold; color: var(--primary);">Designed & Developed by Ahmed Abohany</p>
-                <p style="font-size: 0.9rem; margin-top: 5px;">App Design & Development</p>
-                <p style="font-size: 0.9rem; direction: ltr;">📞 +20 101 719 7034</p>
-            </div>
-        </div>
+        <div id="loading-text" class="loading">جاري تحميل الآيات...</div>
+        <div class="quran-text" id="quran-text-container"></div>
     </div>
 
-    <!-- شريط التنقل السفلي (هنا زرار المصحف) -->
-    <nav class="bottom-nav">
-        <button class="nav-item active" onclick="switchTab('azkar-tab', this)">
-            <span>📿</span>
-            <span>الأذكار</span>
-        </button>
-        
-        <!-- زرار المصحف الجديد -->
-        <a href="quran.html" class="nav-item">
-            <span>📖</span>
-            <span>المصحف</span>
-        </a>
-
-        <button class="nav-item" onclick="switchTab('tasbeeh-tab', this)">
-            <span>📱</span>
-            <span>المسبحة</span>
-        </button>
-        <button class="nav-item" onclick="switchTab('about-tab', this)">
-            <span>ℹ️</span>
-            <span>عن التطبيق</span>
-        </button>
-    </nav>
-
-    <div class="footer">صُنع بحب لخدمة كتاب الله | &copy; 2026 سكينة</div>
-
     <script>
-        function switchTab(tabId, btn) {
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
-            haptic();
-        }
+        const surahNames = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 
-        function haptic() { if (navigator.vibrate) navigator.vibrate(30); }
-
-        function countZekr(btn) {
-            let current = parseInt(btn.getAttribute('data-count'));
-            if (current > 1) {
-                current--;
-                btn.setAttribute('data-count', current);
-                btn.innerText = current;
-                haptic();
-            } else if (current === 1) {
-                btn.innerText = 'تم ✓';
-                btn.classList.add('done');
-                haptic();
-            }
-        }
-
-        function changeAzkar() {
-            let selected = document.getElementById('azkar-select').value;
-            document.querySelectorAll('.azkar-section').forEach(sec => sec.style.display = 'none');
-            document.getElementById('azkar-' + selected).style.display = 'block';
-            haptic();
-        }
-
-        let tasbeehCount = parseInt(localStorage.getItem('tasbeehCount')) || 0;
-        document.getElementById('tasbeeh-count').innerText = tasbeehCount;
-
-        function changeTasbeeh() {
-            let phrase = document.getElementById('tasbeeh-select').value;
-            document.getElementById('tasbeeh-label').innerText = phrase;
-            tasbeehCount = 0;
-            document.getElementById('tasbeeh-count').innerText = tasbeehCount;
-            localStorage.setItem('tasbeehCount', tasbeehCount);
-            haptic();
-        }
-
-        function incrementTasbeeh() {
-            tasbeehCount++;
-            document.getElementById('tasbeeh-count').innerText = tasbeehCount;
-            localStorage.setItem('tasbeehCount', tasbeehCount);
-            haptic();
-        }
-
-        function resetTasbeeh() {
-            if(confirm('هل أنت متأكد من تصفير العداد؟')) {
-                tasbeehCount = 0;
-                document.getElementById('tasbeeh-count').innerText = tasbeehCount;
-                localStorage.setItem('tasbeehCount', tasbeehCount);
-                haptic();
-            }
-        }
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js');
+        function populateSurahs() {
+            const select = document.getElementById('surah-select');
+            select.innerHTML = '<option value="">اختر السورة</option>';
+            surahNames.forEach((name, index) => {
+                let surahNum = index + 1;
+                select.innerHTML += `<option value="${surahNum}">${surahNum}. سورة ${name}</option>`;
             });
         }
+
+        async function loadSurah() {
+            const surahNum = parseInt(document.getElementById('surah-select').value); // تحويل لنوع رقم
+            if (!surahNum) return;
+
+            const textContainer = document.getElementById('quran-text-container');
+            const loadingText = document.getElementById('loading-text');
+            const audioContainer = document.getElementById('audio-container');
+            const audioPlayer = document.getElementById('quran-audio');
+            const surahTitle = document.getElementById('surah-title');
+
+            loadingText.style.display = 'block';
+            textContainer.innerHTML = '';
+            audioContainer.style.display = 'none';
+
+            let formattedNum = surahNum.toString().padStart(3, '0');
+            let audioUrl = `https://server12.mp3quran.net/maher/${formattedNum}.mp3`;
+            
+            audioPlayer.src = audioUrl;
+            surahTitle.innerText = `سورة ${surahNames[surahNum - 1]} - ماهر المعيقلي`;
+            audioContainer.style.display = 'block';
+
+            try {
+                let response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`);
+                let data = await response.json();
+                
+                let versesHtml = '';
+                data.data.ayahs.forEach(ayah => {
+                    // عرض النص كما هو من السيرفر بالظبط من غير أي تعديل من عندنا
+                    versesHtml += `<span>${ayah.text} <span style="color:var(--accent); font-size:1.2rem; font-family:'Cairo';">﴿${ayah.numberInSurah}﴾</span> </span>`;
+                });
+                
+                textContainer.innerHTML = versesHtml;
+                loadingText.style.display = 'none';
+                
+            } catch (error) {
+                loadingText.innerText = "عذراً، حدث خطأ في تحميل الآيات. تأكد من اتصالك بالإنترنت.";
+                loadingText.style.color = "red";
+            }
+        }
+
+        window.onload = populateSurahs;
     </script>
 </body>
 </html>
