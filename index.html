@@ -32,7 +32,6 @@
         .select-container { margin-bottom: 15px; text-align: center; }
         select { width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--accent); background: var(--card-bg); color: var(--text-color); font-family: 'Cairo'; font-size: 1rem; font-weight: bold; outline: none; }
 
-        /* Azkar Cards */
         .zekr-card { background: var(--card-bg); border-radius: 15px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-right: 4px solid var(--accent); }
         .zekr-text { font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 1.8; margin-bottom: 15px; }
         .zekr-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
@@ -40,7 +39,6 @@
         .btn-count:active { transform: scale(0.95); }
         .btn-count.done { background: #28a745; }
 
-        /* Tasbeeh */
         .tasbeeh-container { text-align: center; margin-top: 20px; }
         .tasbeeh-circle { width: 200px; height: 200px; border-radius: 50%; background: var(--card-bg); border: 5px solid var(--accent); margin: 0 auto 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 10px 30px rgba(196, 154, 69, 0.2); cursor: pointer; user-select: none; transition: 0.1s; }
         .tasbeeh-circle:active { transform: scale(0.95); background: var(--primary); color: #fff; }
@@ -48,17 +46,8 @@
         .tasbeeh-label { font-size: 1.2rem; margin-top: 10px; font-weight: bold; }
         .btn-reset { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 8px 20px; border-radius: 20px; cursor: pointer; font-family: 'Cairo'; margin-top: 10px; }
 
-        /* Quran Styles */
-        .audio-player { background: var(--card-bg); padding: 15px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; text-align: center; border-top: 4px solid var(--accent); }
-        .audio-player h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.2rem; }
-        audio { width: 100%; outline: none; }
-        .quran-text { font-family: 'Amiri', serif; font-size: 1.6rem; line-height: 2.5; text-align: justify; text-align-last: center; direction: rtl; padding: 10px 0; }
-        .bismillah { font-family: 'Amiri', serif; font-size: 1.8rem; text-align: center; margin: 20px 0; color: var(--primary); }
-        .loading { text-align: center; font-size: 1.2rem; color: var(--accent); margin-top: 20px; display: none; }
-
-        /* Bottom Nav */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg); display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 15px rgba(0,0,0,0.1); border-top: 1px solid rgba(196, 154, 69, 0.2); z-index: 100; }
-        .nav-item { background: none; border: none; font-family: 'Cairo'; font-size: 0.9rem; color: var(--text-color); opacity: 0.6; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: 0.2s; }
+        .nav-item { background: none; border: none; font-family: 'Cairo'; font-size: 0.9rem; color: var(--text-color); opacity: 0.6; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: 0.2s; text-decoration: none; }
         .nav-item.active { opacity: 1; color: var(--accent); font-weight: bold; }
         .nav-item i { font-size: 1.2rem; }
 
@@ -73,7 +62,7 @@
     </header>
 
     <div class="container">
-        <!-- 1. شاشة الأذكار -->
+        <!-- شاشة الأذكار -->
         <div id="azkar-tab" class="tab-content active">
             <div class="select-container">
                 <select id="azkar-select" onchange="changeAzkar()">
@@ -113,24 +102,7 @@
             </div>
         </div>
 
-        <!-- 2. شاشة المصحف -->
-        <div id="quran-tab" class="tab-content">
-            <div class="select-container">
-                <select id="surah-select" onchange="loadSurah()">
-                    <option value="">جاري تحميل قائمة السور...</option>
-                </select>
-            </div>
-
-            <div class="audio-player" id="audio-container" style="display: none;">
-                <h3 id="surah-title">سورة الفاتحة - ماهر المعيقلي</h3>
-                <audio id="quran-audio" controls></audio>
-            </div>
-
-            <div id="loading-text" class="loading">جاري تحميل الآيات...</div>
-            <div class="quran-text" id="quran-text-container"></div>
-        </div>
-
-        <!-- 3. شاشة المسبحة -->
+        <!-- شاشة المسبحة -->
         <div id="tasbeeh-tab" class="tab-content">
             <div class="select-container" style="margin-top: 20px;">
                 <select id="tasbeeh-select" onchange="changeTasbeeh()">
@@ -150,7 +122,7 @@
             </div>
         </div>
 
-        <!-- 4. شاشة عن التطبيق -->
+        <!-- شاشة عن التطبيق -->
         <div id="about-tab" class="tab-content">
             <div class="zekr-card" style="text-align: center; border-right: none; border-top: 4px solid var(--accent); margin-top: 20px;">
                 <h2 style="color: var(--accent); margin-bottom: 15px;">عن التطبيق</h2>
@@ -163,45 +135,42 @@
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي -->
+    <!-- شريط التنقل السفلي (هنا زرار المصحف) -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchTab('azkar-tab', this)">
-            <span>📿</span><span>الأذكار</span>
+            <span>📿</span>
+            <span>الأذكار</span>
         </button>
-        <button class="nav-item" onclick="switchTab('quran-tab', this)">
-            <span>📖</span><span>المصحف</span>
-        </button>
+        
+        <!-- زرار المصحف الجديد -->
+        <a href="quran.html" class="nav-item">
+            <span>📖</span>
+            <span>المصحف</span>
+        </a>
+
         <button class="nav-item" onclick="switchTab('tasbeeh-tab', this)">
-            <span>📱</span><span>المسبحة</span>
+            <span>📱</span>
+            <span>المسبحة</span>
         </button>
         <button class="nav-item" onclick="switchTab('about-tab', this)">
-            <span>ℹ️</span><span>عن التطبيق</span>
+            <span>ℹ️</span>
+            <span>عن التطبيق</span>
         </button>
     </nav>
 
     <div class="footer">صُنع بحب لخدمة كتاب الله | &copy; 2026 سكينة</div>
 
     <script>
-        // قائمة أسماء السور (114 سورة)
-        const surahNames = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
-
-        // دوال التنقل والاهتزاز
         function switchTab(tabId, btn) {
             document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             btn.classList.add('active');
             haptic();
-            // إيقاف الصوت عند الخروج من صفحة المصحف
-            if(tabId !== 'quran-tab') {
-                let audio = document.getElementById('quran-audio');
-                if(audio) audio.pause();
-            }
         }
 
         function haptic() { if (navigator.vibrate) navigator.vibrate(30); }
 
-        // دوال الأذكار
         function countZekr(btn) {
             let current = parseInt(btn.getAttribute('data-count'));
             if (current > 1) {
@@ -223,7 +192,6 @@
             haptic();
         }
 
-        // دوال المسبحة
         let tasbeehCount = parseInt(localStorage.getItem('tasbeehCount')) || 0;
         document.getElementById('tasbeeh-count').innerText = tasbeehCount;
 
@@ -252,72 +220,11 @@
             }
         }
 
-        // دوال المصحف الشريف والصوت
-        function populateSurahs() {
-            const select = document.getElementById('surah-select');
-            select.innerHTML = '<option value="">اختر السورة</option>';
-            surahNames.forEach((name, index) => {
-                let surahNum = index + 1;
-                select.innerHTML += `<option value="${surahNum}">${surahNum}. سورة ${name}</option>`;
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
             });
         }
-
-        async function loadSurah() {
-            const surahNum = document.getElementById('surah-select').value;
-            if (!surahNum) return;
-
-            const textContainer = document.getElementById('quran-text-container');
-            const loadingText = document.getElementById('loading-text');
-            const audioContainer = document.getElementById('audio-container');
-            const audioPlayer = document.getElementById('quran-audio');
-            const surahTitle = document.getElementById('surah-title');
-
-            // إظهار التحميل وإخفاء المحتوى القديم
-            loadingText.style.display = 'block';
-            textContainer.innerHTML = '';
-            audioContainer.style.display = 'none';
-
-            // 1. تحديث مشغل الصوت (صوت الشيخ ماهر المعيقلي)
-            // السيرفر يحتاج رقم السورة بصيغة 3 خانات (مثلاً 001.mp3)
-            let formattedNum = surahNum.padStart(3, '0');
-            let audioUrl = `https://server12.mp3quran.net/maher/${formattedNum}.mp3`;
-            
-            audioPlayer.src = audioUrl;
-            surahTitle.innerText = `سورة ${surahNames[surahNum - 1]} - ماهر المعيقلي`;
-            audioContainer.style.display = 'block';
-
-            // 2. جلب نص الآيات من API موثوق
-            try {
-                let response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`);
-                let data = await response.json();
-                
-                let versesHtml = '';
-                data.data.ayahs.forEach(ayah => {
-                    // إضافة البسملة قبل أول آية في السورة (ما عدا التوبة والفاتحة)
-                    if (ayah.numberInSurah === 1 && surahNum !== 1 && surahNum !== 9) {
-                        versesHtml += `<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
-                    }
-                    // النص + رقم الآية
-                    versesHtml += `<span>${ayah.text} <span style="color:var(--accent); font-size:1.2rem;">﴿${ayah.numberInSurah}﴾</span> </span>`;
-                });
-                
-                textContainer.innerHTML = versesHtml;
-                loadingText.style.display = 'none';
-                
-            } catch (error) {
-                loadingText.innerText = "عذراً، حدث خطأ في تحميل الآيات. تأكد من اتصالك بالإنترنت.";
-                loadingText.style.color = "red";
-            }
-        }
-
-        // تشغيل التطبيق
-        window.onload = function() {
-            populateSurahs();
-            // تفعيل العمل أوفلاين
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('./sw.js');
-            }
-        };
     </script>
 </body>
 </html>
