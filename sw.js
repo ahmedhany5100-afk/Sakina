@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sakina-v9';
+const CACHE_NAME = 'sakina-v10';
 const ASSETS = [
   './',
   './index.html',
