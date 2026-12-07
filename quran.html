@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>المصحف الشريف | سكينة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #faf9f6;
@@ -18,7 +18,6 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent;}
         body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 80px; }
         
-        /* Header */
         header { 
             text-align: center; padding: 15px 20px; background: var(--bg-color); 
             display: flex; align-items: center; justify-content: space-between; 
@@ -34,7 +33,6 @@
         
         .container { padding: 0 20px; max-width: 600px; margin: auto; }
         
-        /* الفهرس (الكروت) */
         .surah-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;}
         .surah-card { 
             background: var(--card-bg); border-radius: 18px; padding: 15px; box-shadow: var(--shadow); 
@@ -51,7 +49,6 @@
         .surah-name { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
         .surah-meta { font-size: 0.75rem; color: var(--text-muted); }
 
-        /* قسم القراءة */
         #reading-section { display: none; animation: fadeIn 0.4s ease; margin-top: 15px;}
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         
@@ -59,8 +56,9 @@
         .audio-player h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.1rem; font-family: 'Amiri', serif;}
         audio { width: 100%; outline: none; }
         
-        .quran-text { font-family: 'Amiri', serif; font-size: 1.8rem; line-height: 2.5; text-align: justify; text-align-last: center; direction: rtl; padding: 25px 20px; background: var(--card-bg); border-radius: 22px; box-shadow: var(--shadow); margin-bottom: 20px; }
-        .bismillah { text-align:center; font-size:2rem; color:var(--primary); margin-bottom:20px; font-family:'Amiri', serif; }
+        /* استخدام خط Amiri Quran المخصوص للرسم العثماني */
+        .quran-text { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.8rem; line-height: 2.8; text-align: justify; text-align-last: center; direction: rtl; padding: 25px 20px; background: var(--card-bg); border-radius: 22px; box-shadow: var(--shadow); margin-bottom: 20px; }
+        .bismillah { text-align:center; font-size:2rem; color:var(--primary); margin-bottom:20px; font-family:'Amiri Quran', serif; }
         .loading { text-align: center; font-size: 1.1rem; color: var(--primary); margin-top: 20px; display: none; font-weight: 700;}
     </style>
 </head>
@@ -69,19 +67,16 @@
     <header>
         <button id="back-btn" class="back-btn" onclick="handleBack()">⬅</button>
         <h1 id="header-title">فهرس المصحف</h1>
-        <div style="width: 45px;"></div> <!-- مسافة عشان العنوان يبقى في النص -->
+        <div style="width: 45px;"></div>
     </header>
 
     <div class="container">
-        
-        <!-- الفهرس -->
         <div id="index-section">
             <div class="surah-grid" id="surah-list">
                 <div class="loading" style="display:block; grid-column: span 2;">جاري تحميل الفهرس...</div>
             </div>
         </div>
 
-        <!-- قسم القراءة -->
         <div id="reading-section">
             <div class="audio-player">
                 <h3 id="surah-title">جاري التحميل...</h3>
@@ -90,22 +85,16 @@
             <div id="loading-text" class="loading">جاري تحميل الآيات...</div>
             <div class="quran-text" id="quran-text-container"></div>
         </div>
-
     </div>
 
     <script>
         let currentView = 'index';
 
-        // دالة زر الرجوع الذكي
         function handleBack() {
-            if (currentView === 'reading') {
-                showIndex();
-            } else {
-                window.location.href = 'index.html';
-            }
+            if (currentView === 'reading') showIndex();
+            else window.location.href = 'index.html';
         }
 
-        // جلب بيانات الفهرس
         async function fetchSurahIndex() {
             try {
                 let response = await fetch('https://api.alquran.cloud/v1/surah');
@@ -115,8 +104,7 @@
                 let gridHtml = '';
                 surahs.forEach(surah => {
                     let type = surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية';
-                    let cleanName = surah.name.replace(/سُورَةُ\s*/g, ""); // مسح كلمة سورة من الاسم
-                    
+                    let cleanName = surah.name.replace(/سُورَةُ\s*/g, ""); 
                     gridHtml += `
                         <div class="surah-card" onclick="loadSurah(${surah.number})">
                             <div class="surah-number">${surah.number}</div>
@@ -127,10 +115,9 @@
                         </div>
                     `;
                 });
-                
                 document.getElementById('surah-list').innerHTML = gridHtml;
             } catch (error) {
-                document.getElementById('surah-list').innerHTML = '<p style="text-align:center; color:red; grid-column: span 2;">حدث خطأ في التحميل. تأكد من الإنترنت.</p>';
+                document.getElementById('surah-list').innerHTML = '<p style="text-align:center; color:red; grid-column: span 2;">حدث خطأ في التحميل.</p>';
             }
         }
 
@@ -149,12 +136,8 @@
             document.getElementById('reading-section').style.display = 'none';
             document.getElementById('back-btn').innerText = '✕';
             document.getElementById('header-title').innerText = 'فهرس المصحف';
-            
             let audio = document.getElementById('quran-audio');
-            if(audio) {
-                audio.pause();
-                audio.currentTime = 0;
-            }
+            if(audio) { audio.pause(); audio.currentTime = 0; }
         }
 
         async function loadSurah(surahNum) {
@@ -174,7 +157,8 @@
             audioPlayer.src = audioUrl;
 
             try {
-                let response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-simple-enhanced`);
+                // هنا استخدمنا الرسم العثماني الرسمي (quran-uthmani)
+                let response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`);
                 let data = await response.json();
                 
                 let surahName = data.data.name.replace(/سُورَةُ\s*/g, "");
@@ -182,20 +166,18 @@
                 
                 let versesHtml = '';
                 
-                // إضافة البسملة كعنوان لكل السور ما عدا التوبة
                 if (surahNum !== 9) {
-                    versesHtml += `<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>`;
+                    versesHtml += `<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
                 }
 
                 data.data.ayahs.forEach(ayah => {
-                    // لو سورة الفاتحة، بنتخطى الآية الأولى (البسملة) عشان مظهرش مرتين
                     if (surahNum === 1 && ayah.numberInSurah === 1) return;
 
                     let ayahText = ayah.text;
                     
-                    // احتياط: لو الـ API حط البسملة في أول آية لاي سورة تانية، هنشيلها عشان منكررهاش
+                    // سر الصنعة هنا: بنشيل البسملة من أول الآية باستخدام Regex بيتجاهل أي حروف مخفية
                     if (ayah.numberInSurah === 1 && surahNum !== 1 && surahNum !== 9) {
-                        ayahText = ayahText.replace("بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "").trim();
+                        ayahText = ayahText.replace(/^(بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ|بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ)\s*/, '').trim();
                     }
                     
                     versesHtml += `<span>${ayahText} <span style="color:var(--accent); font-size:1.2rem; font-family:'Cairo'; font-weight:bold;">﴿${ayah.numberInSurah}﴾</span> </span>`;
@@ -210,10 +192,8 @@
             }
         }
 
-        // تشغيل التطبيق
         window.onload = function() {
             fetchSurahIndex();
-            // نبدأ وزر الرجوع شكله X عشان يرجعنا للصفحة الرئيسية
             document.getElementById('back-btn').innerText = '✕';
         };
     </script>
