@@ -56,9 +56,8 @@
         .audio-player h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.1rem; font-family: 'Amiri', serif;}
         audio { width: 100%; outline: none; }
         
-        /* استخدام خط Amiri Quran المخصوص للرسم العثماني */
-        .quran-text { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.8rem; line-height: 2.8; text-align: justify; text-align-last: center; direction: rtl; padding: 25px 20px; background: var(--card-bg); border-radius: 22px; box-shadow: var(--shadow); margin-bottom: 20px; }
-        .bismillah { text-align:center; font-size:2rem; color:var(--primary); margin-bottom:20px; font-family:'Amiri Quran', serif; }
+        .quran-text { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.9rem; line-height: 2.8; text-align: justify; text-align-last: center; direction: rtl; padding: 25px 20px; background: var(--card-bg); border-radius: 22px; box-shadow: var(--shadow); margin-bottom: 20px; }
+        .bismillah { text-align:center; font-size:2.2rem; color: var(--primary); margin-bottom:25px; font-family:'Amiri Quran', serif; }
         .loading { text-align: center; font-size: 1.1rem; color: var(--primary); margin-top: 20px; display: none; font-weight: 700;}
     </style>
 </head>
@@ -157,7 +156,6 @@
             audioPlayer.src = audioUrl;
 
             try {
-                // هنا استخدمنا الرسم العثماني الرسمي (quran-uthmani)
                 let response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`);
                 let data = await response.json();
                 
@@ -166,21 +164,24 @@
                 
                 let versesHtml = '';
                 
+                // إضافة البسملة في أول السورة (ما عدا التوبة)
                 if (surahNum !== 9) {
                     versesHtml += `<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
                 }
 
                 data.data.ayahs.forEach(ayah => {
+                    // تخطي البسملة في سورة الفاتحة لأنها هي الآية الأولى
                     if (surahNum === 1 && ayah.numberInSurah === 1) return;
 
                     let ayahText = ayah.text;
                     
-                    // سر الصنعة هنا: بنشيل البسملة من أول الآية باستخدام Regex بيتجاهل أي حروف مخفية
+                    // الحل الجذري: لو دي أول آية في أي سورة (غير الفاتحة والتوبة)، هنشيل أول 4 كلمات (البسملة)
                     if (ayah.numberInSurah === 1 && surahNum !== 1 && surahNum !== 9) {
-                        ayahText = ayahText.replace(/^(بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ|بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ)\s*/, '').trim();
+                        let words = ayahText.split(/\s+/); // فصل الكلمات
+                        ayahText = words.slice(4).join(' '); // مسح أول 4 كلمات (بسم الله الرحمن الرحيم)
                     }
                     
-                    versesHtml += `<span>${ayahText} <span style="color:var(--accent); font-size:1.2rem; font-family:'Cairo'; font-weight:bold;">﴿${ayah.numberInSurah}﴾</span> </span>`;
+                    versesHtml += `<span>${ayahText} <span style="color:var(--accent); font-size:1.5rem; font-family:'Cairo'; font-weight:bold; vertical-align: middle;">﴿${ayah.numberInSurah}﴾</span> </span>`;
                 });
                 
                 textContainer.innerHTML = versesHtml;
